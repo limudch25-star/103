@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+</head>
+<body>
+
+    <h1>נגן וידאו עם כתוביות</h1>
+
+    <!-- הווידאו -->
+    <video id="video" width="400" controls>
+        <source src="fullstack-practicing.mp4" type="video/mp4">
+        <track src="fullstack-practicing.vtt" kind="subtitles" srclang="he" label="עברית" default>
+        הדפדפן שלך לא תומך בווידאו
+    </video>
+
+    <br><br>
+
+    <button id="playButton">Play</button>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+
+    <script>
+        const video = document.querySelector('#video');
+        const playButton = document.querySelector('#playButton');
+        const volumeSlider = document.querySelector('#volumeSlider');
+
+        // מהירות ניגון
+        video.playbackRate = 1;
+
+        // Play / Pause
+        playButton.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playButton.textContent = "Pause";
+            } else {
+                video.pause();
+                playButton.textContent = "Play";
+            }
+        });
+
+        // שליטה בווליום
+        volumeSlider.addEventListener('input', () => {
+            video.volume = volumeSlider.value;
+        });
+    </script>
+
+</body>
+</html>
